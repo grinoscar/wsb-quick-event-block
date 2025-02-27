@@ -27,4 +27,4 @@ if ( ! defined( 'ABSPATH' ) ) {
 function wsb_quick_event_block_init() {
 	register_block_type_from_metadata( __DIR__ . '/build' );
 }
-add_action( 'init', 'wsb__quick_event_block_init' );
+add_action( 'init', 'wsb_quick_event_block_init' );
