@@ -24,6 +24,9 @@ $attributes = array(
 	'didEventSaveSucceed' => true,
 	'errorMessage' => '',
 	'isUserLoggedIn' => $user->exists(),
+	'tagList' => [],
+	'categoryList' => [],
+	'venueList' => [],
 );
 
 ?>
@@ -48,6 +51,12 @@ $attributes = array(
 	<!--<select></select> --> <!-- for venue(single), tags(multi), categories(multi) -->														
 	<!-- description (extended text, if empty do not send to API) -->
 	<!-- venue (combo box) (add venue????) -->
+	<br />
+	<ul>
+		<template data-wp-each="context.venueList" data-wp-each-key="context.id">
+			<li data-id="context.id" data-wp-text="context.name"></li>
+		</template>
+	</ul>
 	<!-- categories (combo box/drop down multi-select) -->
 	<!-- tags (combo box/drop down multi-select) -->
 	<!-- all_day (remove start time? add end_date?) -->
@@ -58,6 +67,7 @@ $attributes = array(
 
 	<!-- recurrence to automate board meetings? -->
 
+	<br />
 	<!-- disable save button when user not logged in -->
 	<button data-wp-bind--disabled="callbacks.buttonEnabled" data-wp-on--click="actions.saveEvent">Save Event</button>
 	<br />
