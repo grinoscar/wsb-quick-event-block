@@ -9,23 +9,61 @@ const { state } = store('wsb-event-block', {
 		get themeText() {
 			return state.isDark ? state.darkText : state.lightText;
 		},
+		getAllData: async ({ list, perPage, nonce, siteUrl, urlLastPart }) => {
+			let lastRetrievedLength = 0;
+			let currentPage = 0;
+			let totalPages = 0;
+			do {
+				currentPage ++;
+				const { data, status } = await axios.get(
+					`${siteUrl}tribe/events/v1/${urlLastPart}?per_page=${perPage}&page=${currentPage}`,
+					{
+						headers: {
+							'Accept': 'application/json',
+							'X-WP-Nonce': nonce,
+						}
+					},
+				);
+				lastRetrievedLength = data[urlLastPart]?.length;
+				totalPages = data?.total_pages;
+				data[urlLastPart].forEach(element => {
+					list.push(element);
+				});
+			} while (currentPage < totalPages);
+			// console.log(JSON.stringify(list));
+			// alert('done loading venues');
+		},
 	},
 	actions: {
-		addTitle: async (e) => {
+		addTitle: (e) => {
 			const context = getContext();
 			context.eventName = e.target?.value;
 		},
-		addDescription: async (e) => {
+		addDescription: (e) => {
 			const context = getContext();
 			context.eventDescription = e.target?.value;
 		},
-		addStartDate: async (e) => {
+		addStartDate: (e) => {
 			const context = getContext();
 			context.eventDate = e.target?.value;
 		},
-		addStartTime: async (e) => {
+		addStartTime: (e) => {
 			const context = getContext();
 			context.eventTime = e.target?.value;
+		},
+		addVenue: (e) => {
+			const context = getContext();
+			context.venueId= e.target?.value || parseInt(e.target?.value);
+		},
+		updateCategories: (e) => {
+			const context = getContext();
+			const optArray = Array.from(e.target?.options); // or spread as [... e.target.options]
+			context.categoriesSelected = optArray.filter(elem => elem.selected).map(({value}) => parseInt(value, 10));
+		},
+		updateTags: (e) => {
+			const context = getContext();
+			const optArray = Array.from(e.target?.options); // or spread as [... e.target.options]
+			context.tagsSelected = optArray.filter(elem => elem.selected).map(({value}) => parseInt(value, 10));
 		},
 		saveEvent: () => {
 			const context = getContext();
@@ -42,12 +80,12 @@ const { state } = store('wsb-event-block', {
 						"show_map": true,
 						"show_map_link": true,
 						// categories
-						"categories": [10, 4],
+						"categories": context?.categoriesSelected,
 						// tags
-						"tags": [8, 12],
+						"tags": context?.tagsSelected,
 						// venue
 						// "venue": {id: 2612}, ok this way too
-						"venue": 2612,
+						"venue": context?.venueId,
 					},
 					{
 						headers: {
@@ -94,39 +132,25 @@ const { state } = store('wsb-event-block', {
 		},
 		loadTags: () => {
 			const context = getContext();
+			// alert('loadTags')
+			// console.log(context);
 			context.tagList = [];
 			// http://wsb-local.local/wp-json/tribe/events/v1/tags
-			context.callbacks.getAllData({ list: context.tagList, perPage: 5, nonce: context.nonce, siteUrl: context.site_url, urlLastPart: 'tags' });
+			state.getAllData({ list: context.tagList, perPage: 5, nonce: context.nonce, siteUrl: context.site_url, urlLastPart: 'tags' });
 		},
 		loadCategories: () => {
 			const context = getContext();
 			context.categoryList = [];
 			// http://wsb-local.local/wp-json/tribe/events/v1/categories
-			context.callbacks.getAllData({ list: context.tagList, perPage: 5, nonce: context.nonce, siteUrl: context.site_url, urlLastPart: 'categories' });
+			state.getAllData({ list: context.categoryList, perPage: 5, nonce: context.nonce, siteUrl: context.site_url, urlLastPart: 'categories' });
 		},
 		loadVenues: () => {
 			const context = getContext();
+			// alert(`loadVenues ${context.venueList.length} `)
+			// console.log(typeof state.getAllData);
 			context.venueList = [];
 			// http://wsb-local.local/wp-json/tribe/events/v1/venues
-			context.callbacks.getAllData({ list: context.tagList, perPage: 5, nonce: context.nonce, siteUrl: context.site_url, urlLastPart: 'venues' });
-		},
-		getAllData: async ({ list, perPage, nonce, siteUrl, urlLastPart }) => {
-			const lastRetrievedLength = 0;
-			do {
-				const { data, status } = axios.get(
-					`${siteUrl}tribe/events/v1/${urlLastPart}?per_page=${perPage}`,
-					{
-						headers: {
-							'Accept': 'application/json',
-							'X-WP-Nonce': context.nonce,
-						}
-					},
-				);
-				lastRetrievedLength = data.length;
-				data.array.forEach(element => {
-					list.push(element);
-				});
-			} while (lastRetrievedLength);
+			state.getAllData({ list: context.venueList, perPage: 5, nonce: context.nonce, siteUrl: context.site_url, urlLastPart: 'venues' });
 		},
 	},
 });
