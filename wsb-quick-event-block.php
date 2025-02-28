@@ -2,7 +2,7 @@
 /**
  * Plugin Name:       Wsb Quick Event Block
  * Description:       Write a new event via API (WP interactivity block)
- * Version:           0.1.2
+ * Version:           0.1.3
  * Requires at least: 6.7
  * Requires PHP:      7.4
  * Author:            Glenn Howald
