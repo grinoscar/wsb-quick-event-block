@@ -24,12 +24,18 @@ $attributes = array(
 	'didEventSaveSucceed' => true,
 	'errorMessage' => '',
 	'isUserLoggedIn' => $user->exists(),
+	'tagList' => [],
+	'categoryList' => [],
+	'venueList' => [],
 );
 
 ?>
 
 <div data-wp-interactive="wsb-event-block" 
 	data-wp-watch="callbacks.eventStatus"
+	data-wp-init--load-venues="callbacks.loadVenues"
+	data-wp-init--load-tags="callbacks.loadTags"
+	data-wp-init--load-categories="callbacks.loadCategories"
   <?php echo wp_interactivity_data_wp_context($attributes) ?> 
 >
 	<!-- Title (aka event name) -->
@@ -45,8 +51,30 @@ $attributes = array(
 	<!--<select></select> --> <!-- for venue(single), tags(multi), categories(multi) -->														
 	<!-- description (extended text, if empty do not send to API) -->
 	<!-- venue (combo box) (add venue????) -->
+	<br />
+	<label>Venue:</label>
+	<select id="venue-select" data-wp-on--change="actions.addVenue">
+		<option value="">None</option>
+		<template data-wp-each="context.venueList">
+			<option data-wp-bind--value="context.item.id" data-wp-text="context.item.venue"></option>
+		</template>
+	</select>
 	<!-- categories (combo box/drop down multi-select) -->
+	<br />
+	<label>Categories:</label>
+	<select multiple data-wp-on--change="actions.updateCategories">
+		<template data-wp-each="context.categoryList">
+			<option data-wp-bind--value="context.item.id" data-wp-text="context.item.name"></option>
+		</template>
+	</select>
 	<!-- tags (combo box/drop down multi-select) -->
+	<br />
+	<label>Tags:</label>
+	<select multiple data-wp-on--change="actions.updateTags">
+		<template data-wp-each="context.tagList">
+			<option data-wp-bind--value="context.item.id" data-wp-text="context.item.name"></option>
+		</template>
+	</select>
 	<!-- all_day (remove start time? add end_date?) -->
 	<!-- end_date -->
 	<!-- end_time -->
@@ -55,12 +83,10 @@ $attributes = array(
 
 	<!-- recurrence to automate board meetings? -->
 
+	<br />
 	<!-- disable save button when user not logged in -->
 	<button data-wp-bind--disabled="callbacks.buttonEnabled" data-wp-on--click="actions.saveEvent">Save Event</button>
-	<br />
-	<span data-wp-text="context.eventId"></span>
-	<span data-wp-text="context.status"></span>
 
-	<div data-wp-bind--hidden="context.didEventSaveSucceed" data-wp-text="context.errorMessage"></div>
+	<div data-wp-bind--hidden="context.didEventSaveSucceed" data-wp-text="context.errorMessage" style="{color: red}"></div>
 </div>
 
