@@ -15,6 +15,7 @@ const { state } = store('wsb-event-block', {
 			let totalPages = 0;
 			do {
 				currentPage ++;
+				try {
 				const { data, status } = await axios.get(
 					`${siteUrl}tribe/events/v1/${urlLastPart}?per_page=${perPage}&page=${currentPage}`,
 					{
@@ -24,6 +25,11 @@ const { state } = store('wsb-event-block', {
 						}
 					},
 				);
+				} catch(e) {
+					console.log(`Error in ${siteUrl}tribe/events/v1/${urlLastPart}?per_page=${perPage}&page=${currentPage} nonce defined: ${!!nonce}`);
+					console.log(e.message);
+					throw e;
+				}
 				lastRetrievedLength = data[urlLastPart]?.length;
 				totalPages = data?.total_pages;
 				data[urlLastPart].forEach(element => {
