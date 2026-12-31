@@ -2,7 +2,7 @@
 Contributors:      Glenn Howald, West Sound Breweers
 Tags:              block
 Tested up to:      6.7
-Stable tag:        0.1.0
+Stable tag:        0.2.0
 License:           GPL-2.0-or-later
 License URI:       https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -45,6 +45,9 @@ directory take precedence. For example, `/assets/screenshot-1.png` would win ove
 2. This is the second screen shot
 
 == Changelog ==
+
+= 0.2.1 =
+* Debugging rest access to tribe_events API's apparently returning empty venues, tags, and categories. Possibly related to WP upgrade to 7.
 
 = 0.1.0 =
 * Release
