@@ -1,6 +1,6 @@
 {
 	"name": "wsb-quick-event-block",
-	"version": "0.2.0",
+	"version": "0.2.4",
 	"description": "Quick add of an event",
 	"author": "Glenn Howald",
 	"license": "GPL-2.0-or-later",

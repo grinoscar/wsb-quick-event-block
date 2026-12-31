@@ -14,27 +14,35 @@ const { state } = store('wsb-event-block', {
 			let currentPage = 0;
 			let totalPages = 0;
 			do {
-				currentPage ++;
+				currentPage++;
 				try {
-				const { data, status } = await axios.get(
-					`${siteUrl}tribe/events/v1/${urlLastPart}?per_page=${perPage}&page=${currentPage}`,
-					{
-						headers: {
-							'Accept': 'application/json',
-							'X-WP-Nonce': nonce,
-						}
-					},
-				);
-				} catch(e) {
+					const { data, status } = await axios.get(
+						`${siteUrl}tribe/events/v1/${urlLastPart}?per_page=${perPage}&page=${currentPage}`,
+						{
+							headers: {
+								'Accept': 'application/json',
+								'X-WP-Nonce': nonce,
+							}
+						},
+					);
+					lastRetrievedLength = data[urlLastPart]?.length;
+					totalPages = data?.total_pages;
+					data[urlLastPart].forEach(element => {
+						list.push(element);
+					});
+				} catch (e) {
 					console.log(`Error in ${siteUrl}tribe/events/v1/${urlLastPart}?per_page=${perPage}&page=${currentPage} nonce defined: ${!!nonce}`);
 					console.log(e.message);
+					list.push({ id: 0, name: `Error loading ${urlLastPart} page ${currentPage}` });
+					// alert('failed ' + err?.status);
+					console.log(JSON.stringify(e));
+					context.eventId = 0;
+					context.status = e?.status;
+					context.isEventSaving = false;
+					context.didEventSaveSucceed = false;
+					context.errorMessage = `error ${e?.message}, loading ${urlLastPart}.` || `something went wrong loading ${urlLastPart}.`
 					throw e;
 				}
-				lastRetrievedLength = data[urlLastPart]?.length;
-				totalPages = data?.total_pages;
-				data[urlLastPart].forEach(element => {
-					list.push(element);
-				});
 			} while (currentPage < totalPages);
 			// console.log(JSON.stringify(list));
 			// alert('done loading venues');
@@ -59,17 +67,17 @@ const { state } = store('wsb-event-block', {
 		},
 		addVenue: (e) => {
 			const context = getContext();
-			context.venueId= e.target?.value || parseInt(e.target?.value);
+			context.venueId = e.target?.value || parseInt(e.target?.value);
 		},
 		updateCategories: (e) => {
 			const context = getContext();
 			const optArray = Array.from(e.target?.options); // or spread as [... e.target.options]
-			context.categoriesSelected = optArray.filter(elem => elem.selected).map(({value}) => parseInt(value, 10));
+			context.categoriesSelected = optArray.filter(elem => elem.selected).map(({ value }) => parseInt(value, 10));
 		},
 		updateTags: (e) => {
 			const context = getContext();
 			const optArray = Array.from(e.target?.options); // or spread as [... e.target.options]
-			context.tagsSelected = optArray.filter(elem => elem.selected).map(({value}) => parseInt(value, 10));
+			context.tagsSelected = optArray.filter(elem => elem.selected).map(({ value }) => parseInt(value, 10));
 		},
 		saveEvent: () => {
 			const context = getContext();
@@ -152,11 +160,16 @@ const { state } = store('wsb-event-block', {
 		},
 		loadVenues: () => {
 			const context = getContext();
-			// alert(`loadVenues ${context.venueList.length} `)
-			// console.log(typeof state.getAllData);
+			// alert('loadVenues');
+			// console.log(`Loading venues ${JSON.stringify(context)}`);
 			context.venueList = [];
 			// http://wsb-local.local/wp-json/tribe/events/v1/venues
 			state.getAllData({ list: context.venueList, perPage: 5, nonce: context.nonce, siteUrl: context.site_url, urlLastPart: 'venues' });
+			// if (!context?.venueList?.length) {
+			// 	console.log(`No venues found, adding placeholder`);
+			// 	context.venueList.push({ id: 99999, name: 'No venues found' });
+			// }
+			// console.log(`Venues loaded: ${JSON.stringify(context.venueList)}`);
 		},
 	},
 });
