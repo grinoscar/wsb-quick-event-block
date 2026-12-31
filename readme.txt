@@ -46,8 +46,8 @@ directory take precedence. For example, `/assets/screenshot-1.png` would win ove
 
 == Changelog ==
 
-= 0.2.2 =
-* Debugging rest access to tribe_events API's apparently returning empty venues, tags, and categories. Possibly related to WP upgrade to 7.
+= 0.2.4 =
+* 2026-12-31: Debugging rest access to tribe_events API's apparently returning empty venues, tags, and categories. Possibly related to WP upgrade to 7. Confirmed change in WP Interactivity API now requires 3 hyphens instead of the 2 (somewhat informal earlier syntax).
 
 = 0.1.0 =
 * Release

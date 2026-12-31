@@ -33,9 +33,9 @@ $attributes = array(
 
 <div data-wp-interactive="wsb-event-block" 
 	data-wp-watch="callbacks.eventStatus"
-	data-wp-init--load-venues="callbacks.loadVenues"
-	data-wp-init--load-tags="callbacks.loadTags"
-	data-wp-init--load-categories="callbacks.loadCategories"
+	data-wp-init---load-venues="callbacks.loadVenues"
+	data-wp-init---load-tags="callbacks.loadTags"
+	data-wp-init---load-categories="callbacks.loadCategories"
   <?php echo wp_interactivity_data_wp_context($attributes) ?> 
 >
 	<!-- Title (aka event name) -->
