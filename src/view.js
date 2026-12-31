@@ -135,10 +135,6 @@ const { state } = store('wsb-event-block', {
 		},
 	},
 	callbacks: {
-		onInit: () => {
-			const context = getContext();
-			console.log(`onInit context: ${JSON.stringify(context)}`);
-		},
 		buttonEnabled: () => {
 			const { isEventSaving, isUserLoggedIn } = getContext();
 			console.log(`isEventSaving: ${isEventSaving} isUserLoggedIn: ${isUserLoggedIn} returns: ${isEventSaving || !isUserLoggedIn}`);
@@ -165,7 +161,7 @@ const { state } = store('wsb-event-block', {
 		loadVenues: () => {
 			const context = getContext();
 			// alert('loadVenues');
-			console.log(`Loading venues ${JSON.stringify(context)}`);
+			// console.log(`Loading venues ${JSON.stringify(context)}`);
 			context.venueList = [];
 			// http://wsb-local.local/wp-json/tribe/events/v1/venues
 			state.getAllData({ list: context.venueList, perPage: 5, nonce: context.nonce, siteUrl: context.site_url, urlLastPart: 'venues' });
@@ -173,7 +169,7 @@ const { state } = store('wsb-event-block', {
 			// 	console.log(`No venues found, adding placeholder`);
 			// 	context.venueList.push({ id: 99999, name: 'No venues found' });
 			// }
-			console.log(`Venues loaded: ${JSON.stringify(context.venueList)}`);
+			// console.log(`Venues loaded: ${JSON.stringify(context.venueList)}`);
 		},
 	},
 });
